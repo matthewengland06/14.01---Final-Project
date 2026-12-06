@@ -58,12 +58,12 @@ var router = express.Router();
 
 // Landing
 router.get('/', function(req, res, next) {
-  res.render('index', { title: 'Welcome - Restaurant' });
+  res.render('index', { title: 'Home Page' });
 });
 
 // Menu
 router.get('/menu', function(req, res, next) {
-  res.render('menu', { title: 'Our Menu' });
+  res.render('menu', { title: 'Menu' });
 });
 
 // About
@@ -99,32 +99,29 @@ router.get('/comment', function(req, res, next) {
   const limit = 10;
   const offset = (page - 1) * limit;
 
-  // 1. Get total comment count for pagination math
   req.db.query('SELECT COUNT(*) AS total FROM comments;', (err, countResult) => {
     if (err) {
       console.error('Error counting comments:', err);
-      return res.status(500).send('Error loading comments');
+      return renderLoadError(res);
     }
 
     const totalComments = countResult[0].total;
     const totalPages = Math.ceil(totalComments / limit) || 1;
 
-    // 2. Fetch only the comments for the current page
     const query = 'SELECT * FROM comments ORDER BY created_at DESC LIMIT ? OFFSET ?;';
     req.db.query(query, [limit, offset], (err, results) => {
       if (err) {
         console.error('Error fetching comments:', err);
-        return res.status(500).send('Error loading comments');
+        return renderLoadError(res);
       }
 
-      // Format timestamps server-side
       const formattedComments = results.map(comment => ({
         ...comment,
         timeAgo: getTimeAgo(comment.created_at)
       }));
 
       res.render('comment', { 
-        title: 'Leave a Comment',
+        title: 'Comment',
         comments: formattedComments,
         currentPage: page,
         totalPages: totalPages,
@@ -159,10 +156,22 @@ router.post('/comment', function(req, res, next) {
   req.db.query(query, [name, message], (err, results) => {
     if (err) {
       console.error('Error saving comment:', err);
-      return res.status(500).send('Error saving comment');
+      return res.redirect('/comment?error=' + encodeURIComponent("We couldn't save your comment right now. Please try again."));
     }
     res.redirect('/comment?success=true');
   });
 });
+
+function renderLoadError(res) {
+  return res.status(500).render('comment', {
+    title: 'Leave a Comment',
+    comments: [],
+    page: 1,
+    totalPages: 1,
+    loadError: "We couldn't load comments right now. Please try again in a few minutes.",
+    error: null,
+    success: false
+  });
+}
 
 module.exports = router;

@@ -6,8 +6,7 @@
 body {
   background-color: #f7f7f7;
   margin: 0;
-  padding: 0 8px 8px;   
-  overflow-x: hidden;
+  padding: 0 8px 8px;
 }
 
 h1 {
@@ -156,4 +155,12 @@ body:has(.hero) .page-footer hr {
 .comment-date {
   font-size: 0.9rem;
   color: #7e7f9a;
+}
+
+.pagination-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.5rem 0;
 }

@@ -23,25 +23,37 @@ block content
 
   h2 Comments
   hr
-  if comments && comments.length > 0
+  if loadError
+    .alert.alert-error= loadError
+  else if comments && comments.length > 0
     .comments-list
-      each comment in comments
+      each comment, index in comments
         .comment-card
           .comment-header
             span.comment-author= comment.name
             span.comment-date= comment.timeAgo
           p.comment-body= comment.message
+        if index < comments.length - 1
+          hr.comment-divider
 
-    // Pagination
     if totalPages > 1
       .pagination-controls
         if currentPage > 1
           a.btn.btn-secondary(href=`/comment?page=${currentPage - 1}`) &larr; Previous
-        
         span.page-indicator Page #{currentPage} of #{totalPages}
-
         if currentPage < totalPages
           a.btn.btn-secondary(href=`/comment?page=${currentPage + 1}`) Next &rarr;
   else
-    p.empty-comments No comments yet.
-    
+    p.empty-comments No comments yet. Be the first to leave one!
+
+  script.
+    var form = document.querySelector('.comment-form');
+    var btn = form.querySelector('button[type=submit]');
+    form.addEventListener('submit', function () {
+     btn.disabled = true;
+     btn.textContent = 'Posting...';
+    });
+    window.addEventListener('pageshow', function () {
+     btn.disabled = false;
+     btn.textContent = 'Post Comment';
+    });
