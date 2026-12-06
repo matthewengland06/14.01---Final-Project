@@ -13,7 +13,11 @@ body {
 h1 {
   font-family: 'Italianno', cursive;
   font-size: 4.5rem;
-  background-color: #10291D;          
+  background-color: #10291D;      
+  background-image: url('/images/DowntownDonuts.png');
+  background-repeat: no-repeat;
+  background-position: right 2rem center;
+  background-size: auto 70%;      
   color: #f7f7f7;
   margin: 0 calc(50% - 50vw) 0;
   padding: 1rem calc(50vw - 50%);
