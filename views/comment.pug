@@ -2,12 +2,34 @@ extends layout
 
 block content
   h1 Leave a Comment
-  p Leave a comment
-  form(action='/comment', method='POST')
-    div
+  p Share your feedback.
+
+  if error
+    .alert.alert-error= error
+  if success
+    .alert.alert-success Thank you for your comment.
+
+  form.comment-form(action='/comment', method='POST')
+    .form-group
       label(for='name') Name:
-      input(type='text', id='name', name='name', placeholder='Your name')
-    div
+      input(type='text', id='name', name='name', maxlength='100', placeholder='Your name', required)
+    .form-group
       label(for='message') Comment:
-      textarea(id='message', name='message', placeholder='Comment here...')
-    button(type='submit') Submit Comment 
+      textarea(id='message', name='message', maxlength='500', rows='4', placeholder='Your message here', required)
+    button.btn.btn-primary(type='submit') Post Comment
+
+  hr
+
+  h2 Comments
+  if comments && comments.length > 0
+    .comments-list
+      each comment in comments
+        .comment-card
+          .comment-header
+            span.comment-author= comment.name
+            span.comment-date= comment.timeAgo
+          p.comment-body= comment.message
+
+
+  else
+    p.empty-comments No comments yet.

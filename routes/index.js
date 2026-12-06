@@ -56,26 +56,107 @@ router.post('/delete', function (req, res, next) {
 var express = require('express');
 var router = express.Router();
 
-/* Landing Page */
+// Landing
 router.get('/', function(req, res, next) {
   res.render('index', { title: 'Welcome - Restaurant' });
 });
 
-/* Menu Page */
+// Menu
 router.get('/menu', function(req, res, next) {
   res.render('menu', { title: 'Our Menu' });
 });
 
-/* About Us Page */
+// About
 router.get('/about', function(req, res, next) {
   res.render('about', { title: 'About Us' });
 });
 
-/* Comment Page */
+// Comment timestamp
+function getTimeAgo(date) {
+  const seconds = Math.floor((new Date() - new Date(date)) / 1000);
+  let interval = seconds / 31536000;
+  if (interval > 1) return Math.floor(interval) + ' years ago';
+  interval = seconds / 2592000;
+  if (interval > 1) return Math.floor(interval) + ' months ago';
+  interval = seconds / 86400;
+  if (interval > 1) return Math.floor(interval) + ' days ago';
+  interval = seconds / 3600;
+  if (interval > 1) return Math.floor(interval) + ' hours ago';
+  interval = seconds / 60;
+  if (interval > 1) return Math.floor(interval) + ' minutes ago';
+  return 'Just now';
+}
+
+// Comments
 router.get('/comment', function(req, res, next) {
-  res.render('comment', { title: 'Leave a Comment' });
+  const page = parseInt(req.query.page) || 1;
+  const limit = 10;
+  const offset = (page - 1) * limit;
+
+  // 1. Get total comment count for pagination math
+  req.db.query('SELECT COUNT(*) AS total FROM comments;', (err, countResult) => {
+    if (err) {
+      console.error('Error counting comments:', err);
+      return res.status(500).send('Error loading comments');
+    }
+
+    const totalComments = countResult[0].total;
+    const totalPages = Math.ceil(totalComments / limit) || 1;
+
+    // 2. Fetch only the comments for the current page
+    const query = 'SELECT * FROM comments ORDER BY created_at DESC LIMIT ? OFFSET ?;';
+    req.db.query(query, [limit, offset], (err, results) => {
+      if (err) {
+        console.error('Error fetching comments:', err);
+        return res.status(500).send('Error loading comments');
+      }
+
+      // Format timestamps server-side
+      const formattedComments = results.map(comment => ({
+        ...comment,
+        timeAgo: getTimeAgo(comment.created_at)
+      }));
+
+      res.render('comment', { 
+        title: 'Leave a Comment',
+        comments: formattedComments,
+        currentPage: page,
+        totalPages: totalPages,
+        error: req.query.error || null,
+        success: req.query.success === 'true'
+      });
+    });
+  });
 });
 
-module.exports = router;
+router.post('/comment', function(req, res, next) {
+  let { name, message } = req.body;
+
+  // Trims whitespace
+  name = name ? name.trim() : '';
+  message = message ? message.trim() : '';
+
+  // Checks for empty fields
+  if (!name || !message) {
+    return res.redirect('/comment?error=' + encodeURIComponent('Fields cannot be empty.'));
+  }
+
+  // Checks length
+  if (name.length > 100) {
+    return res.redirect('/comment?error=' + encodeURIComponent('Name must be 100 characters or fewer.'));
+  }
+  if (message.length > 500) {
+    return res.redirect('/comment?error=' + encodeURIComponent('Message must be 500 characters or fewer.'));
+  }
+
+  const query = 'INSERT INTO comments (name, message) VALUES (?, ?);';
+  req.db.query(query, [name, message], (err, results) => {
+    if (err) {
+      console.error('Error saving comment:', err);
+      return res.status(500).send('Error saving comment');
+    }
+    res.redirect('/comment?success=true');
+  });
+});
 
 module.exports = router;
