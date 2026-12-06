@@ -30,6 +30,15 @@ block content
             span.comment-date= comment.timeAgo
           p.comment-body= comment.message
 
+    // Pagination
+    if totalPages > 1
+      .pagination-controls
+        if currentPage > 1
+          a.btn.btn-secondary(href=`/comment?page=${currentPage - 1}`) &larr; Previous
+        
+        span.page-indicator Page #{currentPage} of #{totalPages}
 
+        if currentPage < totalPages
+          a.btn.btn-secondary(href=`/comment?page=${currentPage + 1}`) Next &rarr;
   else
     p.empty-comments No comments yet.
