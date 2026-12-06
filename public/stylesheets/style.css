@@ -82,7 +82,7 @@ body:has(.hero) { margin: 0; padding: 0; }
 
 .footer-links {
   list-style: none;
-  font-size: 25px;
+  font-size: 22px;
   margin: 0;
   padding: 0;
   display: flex;
