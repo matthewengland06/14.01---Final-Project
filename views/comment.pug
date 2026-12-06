@@ -3,7 +3,8 @@ extends layout
 block content
   h1 Leave a Comment
   hr
-  p Share your feedback.
+  h2 Share your feedback.
+  
 
   if error
     .alert.alert-error= error
@@ -42,3 +43,4 @@ block content
           a.btn.btn-secondary(href=`/comment?page=${currentPage + 1}`) Next &rarr;
   else
     p.empty-comments No comments yet.
+    
