@@ -1,7 +1,18 @@
 doctype html
-html
+html(lang='en')
   head
+    meta(charset='UTF-8')
     title= title
     link(rel='stylesheet', href='/stylesheets/style.css')
   body
-    block content
+    main
+      block content
+
+    footer.page-footer
+      hr
+      p Explore our site:
+      ul.footer-links
+        li: a(href='/') Home (Landing)
+        li: a(href='/menu') Menu
+        li: a(href='/about') About Us
+        li: a(href='/comment') Comments

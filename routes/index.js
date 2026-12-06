@@ -53,4 +53,29 @@ router.post('/delete', function (req, res, next) {
     }
 });
 
+var express = require('express');
+var router = express.Router();
+
+/* Landing Page */
+router.get('/', function(req, res, next) {
+  res.render('index', { title: 'Welcome - Restaurant' });
+});
+
+/* Menu Page */
+router.get('/menu', function(req, res, next) {
+  res.render('menu', { title: 'Our Menu' });
+});
+
+/* About Us Page */
+router.get('/about', function(req, res, next) {
+  res.render('about', { title: 'About Us' });
+});
+
+/* Comment Page */
+router.get('/comment', function(req, res, next) {
+  res.render('comment', { title: 'Leave a Comment' });
+});
+
+module.exports = router;
+
 module.exports = router;
