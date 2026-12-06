@@ -1,8 +1,96 @@
-body {
-  padding: 50px;
-  font: 14px "Lucida Grande", Helvetica, Arial, sans-serif;
+* {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 400;
 }
 
-a {
-  color: #00B7FF;
+body {
+  background-color: #f7f7f7;
+  margin: 0;
+  padding: 0 8px 8px;   
+  overflow-x: hidden;
+}
+
+h1 {
+  font-family: 'Italianno', cursive;
+  font-size: 4.5rem;
+  background-color: #10291D;          
+  color: #f7f7f7;
+  margin: 0 calc(50% - 50vw) 0;
+  padding: 1rem calc(50vw - 50%);
+}
+
+hr {
+  border: none;
+  height: 2px; 
+  background-color: #f7c64a; 
+}
+
+h2 { 
+  margin-bottom: 0; 
+
+}
+
+
+h1 + hr,
+h2 + hr {
+  margin-top: 0;
+}
+
+p{
+  font-size: 1.15rem;
+}
+
+html { scroll-behavior: smooth; }
+
+body:has(.hero) { margin: 0; padding: 0; }
+
+.hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;         
+  background: #10291D;        
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-logo {
+  width: min(60vw, 420px);
+  height: auto;
+}
+
+.hero-text {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  margin: 0;
+  font-family: 'Italianno', cursive;
+  text-align: center;
+  color: #f7f7f7;
+  font-size: 80px;
+}
+
+.page-footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+}
+
+.footer-links {
+  list-style: none;
+  font-size: 25px;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 3rem;
+}
+
+body:has(.hero) .page-footer {
+  padding-top: 0;
+}
+
+body:has(.hero) .page-footer hr {
+  margin-top: 0;
 }

@@ -2,6 +2,7 @@ extends layout
 
 block content
   h1 Leave a Comment
+  hr
   p Share your feedback.
 
   if error
@@ -18,9 +19,8 @@ block content
       textarea(id='message', name='message', maxlength='500', rows='4', placeholder='Your message here', required)
     button.btn.btn-primary(type='submit') Post Comment
 
-  hr
-
   h2 Comments
+  hr
   if comments && comments.length > 0
     .comments-list
       each comment in comments
