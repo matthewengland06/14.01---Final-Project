@@ -78,6 +78,15 @@ body:has(.hero) { margin: 0; padding: 0; }
   font-size: 80px;
 }
 
+.intro {
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+.intro img {
+  width: 2000px;
+}
+
 .form-group {
   margin-bottom: 1rem;
 }
@@ -103,7 +112,7 @@ body:has(.hero) { margin: 0; padding: 0; }
 
 .footer-links {
   list-style: none;
-  font-size: 22px;
+  font-size: 27px;
   margin: 0;
   padding: 0;
   display: flex;
